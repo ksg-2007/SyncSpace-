@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="SyncSpace — work independently, collaborate seamlessly.">
+  <title>SyncSpace | Developer Collaboration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+
+  <main id="authView" class="auth-layout">
+    <section class="auth-intro">
+      <a class="brand brand-large" href="#"><span class="brand-mark">S</span> SyncSpace</a>
+      <p class="eyebrow">YOUR WORKSPACE, REIMAGINED</p>
+      <h1>Work independently.<br><span>Collaborate seamlessly.</span></h1>
+      <p class="intro-copy">A calmer way for developers to manage projects, share progress and move forward together.</p>
+      <div class="intro-points">
+        <span>✦ Personal workspaces</span>
+        <span>✦ Live team updates</span>
+        <span>✦ Clear project insights</span>
+      </div>
+      <p class="copyright">© 2026 SyncSpace</p>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="mobile-brand brand"><span class="brand-mark">S</span> SyncSpace</div>
+        <p class="eyebrow">WELCOME TO YOUR SPACE</p>
+        <h2 id="authTitle">Sign in</h2>
+        <p id="authSubtitle" class="muted">Continue where your team left off.</p>
+        <form id="authForm">
+          <div id="nameField" class="field hidden">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="At least 8 characters" autocomplete="current-password" required minlength="8">
+          </div>
+          <button id="authSubmit" class="button button-primary full-width" type="submit">Sign in <span>→</span></button>
+        </form>
+        <p class="auth-switch"><span id="switchText">New to SyncSpace?</span> <button id="switchAuth" class="text-button" type="button">Create an account</button></p>
+      </div>
+    </section>
+  </main>
+
+  <main id="appView" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">S</span> SyncSpace</a>
+      <div class="workspace-label">WORKSPACE</div>
+      <button class="nav-link active" data-page="overview"><span>◫</span> Overview</button>
+      <button class="nav-link" data-page="projects"><span>▦</span> My projects</button>
+      <button class="nav-link" data-page="tasks"><span>✓</span> My tasks</button>
+      <div class="sidebar-bottom">
+        <div class="profile-mini"><div id="avatar" class="avatar">U</div><div><strong id="userName">User</strong><small id="userEmail">user@email.com</small></div></div>
+        <button id="logoutButton" class="nav-link logout"><span>↪</span> Sign out</button>
+      </div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <button id="menuButton" class="icon-button mobile-only" aria-label="Open menu">☰</button>
+        <div><p class="eyebrow">YOUR DEVELOPER SPACE</p><h2 id="pageTitle">Overview</h2></div>
+        <div class="topbar-right"><span class="live-indicator"><i></i> Workspace active</span><div id="topAvatar" class="avatar avatar-gold">U</div></div>
+      </header>
+
+      <div class="content">
+        <section id="overviewPage" class="page">
+          <div class="welcome-row">
+            <div><p class="muted">A little progress every day adds up.</p><h1>Good to see you, <span id="welcomeName">Developer</span>.</h1></div>
+            <button class="button button-primary" id="newProjectButton">＋ New project</button>
+          </div>
+          <div class="stat-grid">
+            <article class="stat-card"><span class="stat-icon">▦</span><p>Projects</p><strong id="projectCount">0</strong><small>Your active spaces</small></article>
+            <article class="stat-card"><span class="stat-icon">✓</span><p>My open tasks</p><strong id="openCount">0</strong><small>Ready for your focus</small></article>
+            <article class="stat-card"><span class="stat-icon">✦</span><p>Completed</p><strong id="completedCount">0</strong><small>Tasks finished</small></article>
+            <article class="stat-card"><span class="stat-icon">◷</span><p>Overdue</p><strong id="overdueCount">0</strong><small>Need your attention</small></article>
+          </div>
+          <div class="section-heading"><div><p class="eyebrow">KEEP MOVING</p><h3>Recent projects</h3></div><button class="text-button" data-goto="projects">View all →</button></div>
+          <div id="recentProjects" class="project-grid"></div>
+          <div class="section-heading"><div><p class="eyebrow">WHAT'S HAPPENING</p><h3>Recent activity</h3></div></div>
+          <div id="overviewActivity" class="activity-list"></div>
+        </section>
+
+        <section id="projectsPage" class="page hidden">
+          <div class="section-heading page-heading"><div><p class="eyebrow">YOUR WORK, IN ONE PLACE</p><h3>My projects</h3></div><button class="button button-primary" id="projectsNewButton">＋ Create project</button></div>
+          <div id="allProjects" class="project-grid"></div>
+        </section>
+
+        <section id="tasksPage" class="page hidden">
+          <div class="section-heading page-heading"><div><p class="eyebrow">YOUR PERSONAL FOCUS</p><h3>My tasks</h3></div></div>
+          <div id="myTasks" class="task-list"></div>
+        </section>
+
+        <section id="projectPage" class="page hidden">
+          <button id="backProjects" class="text-button back-button">← Back to projects</button>
+          <div class="project-detail-heading"><div><p class="eyebrow">PROJECT WORKSPACE</p><h2 id="detailProjectName">Project</h2><p id="detailProjectDescription" class="muted"></p></div><button id="addMemberButton" class="button button-outline">＋ Add member</button></div>
+          <nav class="project-tabs" aria-label="Project tools">
+            <button class="project-tab active" data-project-tab="board">Overview</button>
+            <button class="project-tab" data-project-tab="editor">Code editor</button>
+            <button class="project-tab" data-project-tab="chat">Team chat</button>
+            <button class="project-tab" data-project-tab="reviews">Code reviews</button>
+            <button class="project-tab" data-project-tab="meetings">Meetings</button>
+          </nav>
+          <div id="projectBoardPanel" class="project-tab-panel">
+          <div class="project-metrics" id="projectMetrics"></div>
+          <div class="section-heading board-heading"><div><p class="eyebrow">MAKE PROGRESS VISIBLE</p><h3>Task board</h3></div><button id="newTaskButton" class="button button-primary">＋ New task</button></div>
+          <div id="taskBoard" class="task-board"></div>
+          <div class="lower-grid">
+            <div><div class="section-heading"><div><p class="eyebrow">TEAM OVERVIEW</p><h3>Workload balance</h3></div></div><div id="workloadPanel" class="panel"></div></div>
+            <div><div class="section-heading"><div><p class="eyebrow">PROJECT PULSE</p><h3>Activity timeline</h3></div></div><div id="projectActivity" class="panel activity-list"></div></div>
+          </div>
+          </div>
+          <section id="editorPanel" class="project-tab-panel hidden">
+            <div class="tool-heading"><div><p class="eyebrow">BUILD TOGETHER</p><h3>Browser code editor</h3><p class="muted small">Create project files, edit code and save your work to this project.</p></div><div class="tool-actions"><button id="newCodeFileButton" class="button button-outline">＋ New file</button><button id="saveCodeButton" class="button button-primary">Save file</button></div></div>
+            <div class="editor-shell"><aside class="file-sidebar"><div class="file-sidebar-title">EXPLORER <span>PROJECT</span></div><div id="codeFileList" class="code-file-list"></div></aside><div class="editor-main"><div class="editor-filebar"><span id="activeFileName">Select or create a file</span><span id="editorSaveState" class="save-state">Ready</span></div><div id="monacoEditor" class="monaco-editor"></div><div class="editor-footnote">Changes are saved to this project when you select <b>Save file</b>.</div></div></div>
+          </section>
+          <section id="chatPanel" class="project-tab-panel hidden">
+            <div class="tool-heading"><div><p class="eyebrow">KEEP EVERYONE IN THE LOOP</p><h3>Project discussion</h3><p class="muted small">Messages are visible to members of this project.</p></div><span class="online-pill"><i></i> Live chat</span></div>
+            <div class="chat-shell"><div id="chatMessages" class="chat-messages"><div class="empty-state">Loading conversation…</div></div><form id="chatForm" class="chat-compose"><input id="chatInput" maxlength="3000" placeholder="Message your project team…" autocomplete="off" required><button class="button button-primary" type="submit">Send</button></form></div>
+          </section>
+          <section id="reviewsPanel" class="project-tab-panel hidden">
+            <div class="tool-heading"><div><p class="eyebrow">SHARE WORK, GET FEEDBACK</p><h3>Developer work review</h3><p class="muted small">Submit a saved file for review. Teammates can comment and approve or request changes.</p></div></div>
+            <form id="reviewForm" class="review-create panel"><div class="field"><label for="reviewTitle">Review title</label><input id="reviewTitle" maxlength="140" placeholder="e.g. Review authentication module" required></div><div class="form-row"><div class="field"><label for="reviewFile">File to review</label><select id="reviewFile" required><option value="">Choose a saved file</option></select></div><div class="field"><label for="reviewDescription">What should reviewers focus on?</label><input id="reviewDescription" maxlength="500" placeholder="Logic, readability, bugs…"></div></div><button class="button button-primary" type="submit">＋ Request review</button></form>
+            <div id="reviewList" class="review-list"></div>
+          </section>
+          <section id="meetingsPanel" class="project-tab-panel hidden">
+            <div class="tool-heading"><div><p class="eyebrow">MEET FACE TO FACE</p><h3>Project meetings</h3><p class="muted small">Start a secure-by-link meeting room for your project team.</p></div></div>
+            <div class="meeting-card meeting-card-actions">
+              <div class="meeting-icon">▣</div>
+              <div class="meeting-copy"><h3>Start a team meeting</h3><p>Create a new Jitsi room for this project. Share its link with teammates so they can join the same room.</p><small>Anyone with the meeting link may be able to join. Share it only with your teammates.</small></div>
+              <button id="startMeetingButton" class="button button-primary" type="button">Start meeting ↗</button>
+            </div>
+            <div class="meeting-join panel">
+              <div><h3>Join an existing meeting</h3><p class="muted small">Paste a teammate's Jitsi meeting link or enter the room name.</p></div>
+              <form id="joinMeetingForm" class="meeting-join-form">
+                <input id="meetingLinkInput" type="text" autocomplete="url" placeholder="Paste meeting link or room name" aria-label="Meeting link or room name" required>
+                <button class="button button-primary" type="submit">Join meeting ↗</button>
+              </form>
+              <div class="meeting-share-row"><span id="meetingShareStatus" class="meeting-note" aria-live="polite">Start a meeting to create a room link, then copy it to your teammates.</span><button id="copyMeetingLinkButton" class="button button-outline" type="button" disabled>Copy meeting link</button></div>
+            </div>
+            <p class="meeting-note">Meetings open in a new browser tab using the Jitsi service. Microphone, camera and screen-sharing permissions are controlled by your browser.</p>
+          </section>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="projectDialog" class="modal">
+    <form id="projectForm" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">START SOMETHING GREAT</p><h2>Create a project</h2></div><button class="icon-button close-dialog" type="button">×</button></div>
+      <div class="field"><label for="projectName">Project name</label><input id="projectName" required maxlength="100" placeholder="e.g. Website redesign"></div>
+      <div class="field"><label for="projectDescription">Short description</label><textarea id="projectDescription" maxlength="500" placeholder="What are you building?"></textarea></div>
+      <div class="field"><label for="projectType">Workspace type</label><select id="projectType"><option value="personal">Personal – work independently</option><option value="team">Team – collaborate with others</option></select></div>
+      <button class="button button-primary full-width" type="submit">Create workspace</button>
+    </form>
+  </dialog>
+
+  <dialog id="taskDialog" class="modal">
+    <form id="taskForm" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">TURN AN IDEA INTO ACTION</p><h2>Create a task</h2></div><button class="icon-button close-dialog" type="button">×</button></div>
+      <div class="field"><label for="taskTitle">Task title</label><input id="taskTitle" required maxlength="140" placeholder="What needs to be done?"></div>
+      <div class="field"><label for="taskDescription">Description</label><textarea id="taskDescription" maxlength="1000" placeholder="Add a few helpful details"></textarea></div>
+      <div class="form-row">
+        <div class="field"><label for="taskPriority">Priority</label><select id="taskPriority"><option>Low</option><option selected>Medium</option><option>High</option></select></div>
+        <div class="field"><label for="taskDueDate">Due date</label><input id="taskDueDate" type="date"></div>
+      </div>
+      <div class="field"><label for="taskAssignee">Assign to</label><select id="taskAssignee"><option value="">Unassigned</option></select></div>
+      <button class="button button-primary full-width" type="submit">Add task</button>
+    </form>
+  </dialog>
+
+  <dialog id="memberDialog" class="modal">
+    <form id="memberForm" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">BUILD YOUR TEAM</p><h2>Add a member</h2></div><button class="icon-button close-dialog" type="button">×</button></div>
+      <p class="muted small">The person must already have a SyncSpace account.</p>
+      <div class="field"><label for="memberEmail">Member email</label><input id="memberEmail" type="email" required placeholder="teammate@example.com"></div>
+      <button class="button button-primary full-width" type="submit">Add to project</button>
+    </form>
+  </dialog>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
